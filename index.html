@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishit Portfolio Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(11.jpg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: white;
+            position: fixed;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff7b00;
+        }
+
+        .header button,
+        .header a {
+            padding: 10px 20px;
+            background-color: #127df08f;
+            border: none;
+            color: rgb(7, 7, 7);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-left: 10px;
+        }
+
+        .header button:hover,
+        .header a:hover {
+            background-color: #00b309;
+        }
+
+        .content {
+            flex-grow: 1;
+            padding: 40px;
+            color: white;
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .education-section,
+        .projects-section,
+        .skills-section,
+        .awards-section,
+        #contact,
+        #about {
+            display: none;
+            margin-top: 20px;
+        }
+
+        h2 {
+            color: #f7ff17;
+        }
+
+        .skills-section {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item h3 {
+            margin-top: 0;
+        }
+
+        .skill-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skill-item li {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .skill-item li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-item li::before {
+            content: "\2713";
+            color: #00b309;
+            margin-right: 10px;
+        }
+
+        .education-section {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: auto;
+            color: white;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: white;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 15px 20px;
+            box-sizing: border-box;
+        }
+
+        .timeline-item.left {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-content {
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            font-size: 16px;
+            color: white;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .contact-item img {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        #about {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* Achievements Section */
+        .awards-section {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 20px;
+            border-radius: 10px;
+            animation: fade-in 0.5s;
+        }
+
+        .awards-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .awards-list li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            transition: transform 0.2s;
+        }
+
+        .awards-list li:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            text-align: center;
+        }
+
+        .modal img {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Animation */
+        .animate-fade-in {
+            animation: fade-in 0.5s;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body onload="toggleHome()">
+
+    <header class="header">
+        <div class="logo">RISHIT VARMA</div>
+        <button onclick="toggleHome()">🏠 Home</button>
+        <div>
+            <button onclick="toggleAbout()">ℹ️ About Me</button>
+            <button onclick="openResume()">📄 Resume</button>
+            <button onclick="toggleProjects()">💼 Projects</button>
+            <button onclick="toggleEducation()">🎓 Education</button>
+            <button onclick="toggleSkills()">🛠️ Skills</button>
+            <button onclick="toggleAwards()">🏆 Achievements</button>
+            <button onclick="toggleContact()">📞 Contact Us</button>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="home-section" id="home">
+            <h2>𝓦𝓮𝓵𝓬𝓸𝓶𝓮 𝓽𝓸 𝓡𝓲𝓼𝓱𝓲𝓽'𝓼 𝓟𝓸𝓻𝓽𝓯𝓸𝓵𝓲𝓸</h2>
+            <div>
+                <img src="iii.jpg" alt="Profile Photo" style="border-radius: 50%; width: 150px; height: 150px;">
+                <h3>RISHIT VARMA</h3>
+              
+                <p>
+                    <a href="https://github.com/Rishitvarma90" target="_blank" style="text-decoration: none; color: rgb(115, 255, 0); margin: 0 10px;">
+                        <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub" style="width: 24px; height: 24px; color: aliceblue;">  GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/rishit-varma-bb230a270?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" style="text-decoration: none; color: rgb(18, 237, 54); margin: 0 10px;">
+                        <img src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg" alt="LinkedIn" style="width: 24px; height: 24px;"> LinkedIn
+                    </a>
+                    <a href="https://www.instagram.com/rishitvarma_90?igsh=aXp3MW43cGJqcG84" target="_blank" style="text-decoration: none; color: rgb(46, 197, 19); margin: 0 10px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" style="width: 24px; height: 24px;"> Instagram
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <section class="projects-section" id="projects">
+            <h2>Projects</h2>
+            <div class="project-item">
+                <strong>Hand Gesture Recognition for Video Player</strong><br>
+                <p>Developed a video player controlled by hand gestures, enabling users to interact with the player without physical touch.</p>
+                <p>Key features include:</p>
+                <ul>
+                    <li><strong>Play/Pause:</strong> Use a specific hand gesture (e.g., open palm) to toggle between play and pause.</li>
+                    <li><strong>Volume Control:</strong> Adjust the volume by moving your hand up or down.</li>
+                    <li><strong>Forward/Backward:</strong> Skip forward or backward in the video using left and right swipes.</li>
+                </ul>
+                Technologies used: HTML, CSS, Python<br>
+                Framework used: Django
+            </div>
+        </section>
+
+        <section class="skills-section" id="skills">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <h3>Programming Languages</h3>
+                    <ul>
+                        <li>C</li>
+                        <li>Java</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+                <div class="skill-item">
+                    <h3>Web Development</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>Django Framework</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Soft Skills</h3>
+                    <ul>
+                        <li>Team Management</li>
+                        <li>Communication</li>
+                        <li>Problem-Solving</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="awards-section" id="awards">
+            <h2>Achievements and Awards</h2>
+            <ul class="awards-list">
+                <li>• Certified on AWS – Cloud Foundations by AWS Academy.</li>
+                <li>• Certified on AWS – Cloud Architecting by AWS Academy.</li>
+                <li>• Certified on Cybersecurity Fundamentals by IBM Skill Build.</li>
+                <li>• Oracle Cloud Infrastructure 2024 Generative AI Certified Professional, Oracle (2024).</li>
+            </ul>
+        </section>
+
+        <section class="education-section" id="education">
+            <h2>Education Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3 style="font-size: 20px; margin: 0;">SSC</h3>
+                        <p style="margin: 5px 0;">🏫 Sasi Educational Institutes, Kamavarapukota 2018</p>
+                        <p style="margin: 5px 0;">Percentage: 95%</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3 style="font-size: 20px; margin: 0;">Inter</h3>
+                        <p style="margin: 5px 0;">🎓 Sasi Junior College, Kamavarapukota (2018-2021)</p>
+                        <p style="margin: 5px 0;">Intermediate (MPC)</p>
+                        <p style="margin: 5px 0;">Percentage: 84%</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3 style="font-size: 20px; margin: 0;">B.Tech</h3>
+                        <p style="margin: 5px 0;">🏛️ Sri Vasavi Engineering College, Pedatadepalli (2021-2025)</p>
+                        <p style="margin: 5px 0;">B-Tech (Computer Science and Technology) </p>
+                        <p style="margin: 5px 0;">CGPA: 7.3</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <h2>About Me</h2>
+            <p>I am a passionate Computer Science graduate with a strong focus on HTML and CSS for creating responsive, user-friendly web designs. Along with skills in C and Java, and certifications in AWS Cloud and Oracle Cloud Generative AI, I strive to build clean, efficient, and visually appealing web applications while continuously learning and improving my technical abilities.</p>
+            <button onclick="toggleAbout()">Close</button>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <h2>Contact Information</h2>
+            <div class="contact-item">
+                <img src="https://img.icons8.com/ios-filled/50/007bff/email.png" alt="Email Icon">
+                <span>Email: rishitvarma03@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <img src="https://img.icons8.com/ios-filled/50/007bff/phone.png" alt="Phone Icon">
+                <span>Phone: +91 8520998910</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for Resume Images -->
+    <div id="resumeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeResume()">×</span>
+            <h2>My Resume</h2>
+            <div>
+                <img src="r1.jpg" alt="Resume Page 1">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleHome() {
+            hideAllSections();
+            document.getElementById('home').style.display = 'block';
+        }
+
+        function openResume() {
+            document.getElementById('resumeModal').style.display = 'block';
+        }
+
+        function closeResume() {
+            document.getElementById('resumeModal').style.display = 'none';
+        }
+
+        function toggleEducation() {
+            hideAllSections();
+            document.getElementById('education').style.display = 'block';
+        }
+
+        function toggleProjects() {
+            hideAllSections();
+            document.getElementById('projects').style.display = 'block';
+        }
+
+        function toggleSkills() {
+            hideAllSections();
+            const skillsSection = document.getElementById('skills');
+            skillsSection.style.display = 'block';
+            skillsSection.classList.add('animate-fade-in');
+        }
+
+        function toggleAwards() {
+            hideAllSections();
+            const awardsSection = document.getElementById('awards');
+            awardsSection.style.display = 'block';
+            awardsSection.classList.add('animate-fade-in');
+        }
+
+        function toggleContact() {
+            hideAllSections();
+            document.getElementById('contact').style.display = 'block';
+        }
+
+        function toggleAbout() {
+            const aboutSection = document.getElementById('about');
+            if (aboutSection.style.display === 'block') {
+                aboutSection.style.display = 'none';
+            } else {
+                hideAllSections();
+                aboutSection.style.display = 'block';
+            }
+        }
+
+        function hideAllSections() {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('projects').style.display = 'none';
+            document.getElementById('education').style.display = 'none';
+            document.getElementById('skills').style.display = 'none';
+            document.getElementById('awards').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            document.getElementById('about').style.display = 'none';
+        }
+
+        // Close the modal when clicked outside of the modal content
+        window.onclick = function (event) {
+            const modal = document.getElementById('resumeModal');
+            if (event.target === modal) {
+                closeResume();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
